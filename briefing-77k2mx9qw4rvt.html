@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabat Morning Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#F5F7F8;
+    --surface:#FFFFFF;
+    --surface-2:#EEF2F2;
+    --ink:#1B2A33;
+    --ink-soft:#57666D;
+    --ink-faint:#8B9AA0;
+    --hairline:#DCE2E2;
+    --accent:#C98A1F;
+    --accent-ink:#7A5310;
+    --accent-bg:#FBF0DC;
+    --teal:#146B69;
+    --teal-bg:#E4F0EF;
+    --positive:#1F7A5C;
+    --positive-bg:#E4F3EC;
+    --negative:#B3452F;
+    --negative-bg:#FBEAE5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10181A;
+      --surface:#182325;
+      --surface-2:#1E2A2C;
+      --ink:#E7EEEF;
+      --ink-soft:#A9B8BC;
+      --ink-faint:#6C7E84;
+      --hairline:#28373A;
+      --accent:#E0AB4C;
+      --accent-ink:#F3CE8A;
+      --accent-bg:#332612;
+      --teal:#5CBAB2;
+      --teal-bg:#183130;
+      --positive:#5CBD8F;
+      --positive-bg:#152D22;
+      --negative:#E28667;
+      --negative-bg:#33201A;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10181A;
+    --surface:#182325;
+    --surface-2:#1E2A2C;
+    --ink:#E7EEEF;
+    --ink-soft:#A9B8BC;
+    --ink-faint:#6C7E84;
+    --hairline:#28373A;
+    --accent:#E0AB4C;
+    --accent-ink:#F3CE8A;
+    --accent-bg:#332612;
+    --teal:#5CBAB2;
+    --teal-bg:#183130;
+    --positive:#5CBD8F;
+    --positive-bg:#152D22;
+    --negative:#E28667;
+    --negative-bg:#33201A;
+  }
+
+  *{box-sizing:border-box;}
+  html{background:var(--bg);}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Work Sans", -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:28px 20px 56px;
+  }
+
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 6px;
+  }
+  .dateline{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+  .hero{
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-radius:14px;
+    padding:22px 22px 20px;
+    margin-bottom:30px;
+  }
+  .hero-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .hero-place{
+    font-family:"Newsreader", Georgia, serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0;
+  }
+  .hero-temp{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:34px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .hero-cond{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin:2px 0 14px;
+  }
+  .hero-metrics{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--hairline);
+    padding-top:14px;
+  }
+  .metric{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .metric-label{
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .metric-value{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:14.5px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  section{
+    margin-bottom:32px;
+  }
+  h2{
+    font-family:"Newsreader", Georgia, serif;
+    font-weight:600;
+    font-size:19px;
+    margin:0 0 14px;
+    text-wrap:balance;
+  }
+  h3.sub{
+    font-family:"Work Sans", sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:20px 0 10px;
+  }
+  h3.sub:first-of-type{ margin-top:4px; }
+
+  .item{
+    padding:13px 0;
+    border-bottom:1px solid var(--hairline);
+  }
+  .item:last-child{ border-bottom:none; }
+  .item-title{
+    font-weight:600;
+    font-size:15.5px;
+    line-height:1.35;
+    margin:0 0 3px;
+  }
+  .item-title a{ color:inherit; text-decoration:none; border-bottom:1px solid var(--hairline); }
+  .item-meta{
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.45;
+    margin:0;
+  }
+  .item-meta a{ color:var(--teal); text-decoration:none; }
+
+  .fixture{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid var(--hairline);
+  }
+  .fixture:last-child{ border-bottom:none; }
+  .fixture-time{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    white-space:nowrap;
+    padding-top:2px;
+    min-width:86px;
+  }
+  .fixture-body{ flex:1; min-width:0; }
+  .fixture-match{
+    font-weight:600;
+    font-size:14.5px;
+  }
+  .fixture-comp{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  .market-grid{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .market-card{
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-radius:14px;
+    padding:16px 18px;
+  }
+  .market-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .market-name{
+    font-family:"Newsreader", Georgia, serif;
+    font-weight:600;
+    font-size:16px;
+  }
+  .market-price{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:22px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .market-delta{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    font-weight:600;
+    padding:3px 8px;
+    border-radius:20px;
+    margin-top:6px;
+  }
+  .up{ color:var(--positive); background:var(--positive-bg); }
+  .down{ color:var(--negative); background:var(--negative-bg); }
+  .flat{ color:var(--ink-soft); background:var(--surface-2); }
+  .market-note{
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.5;
+    margin:10px 0 0;
+  }
+
+  .flag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:2px 0 18px;
+  }
+  .flag-chip{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    background:var(--teal-bg);
+    border-radius:20px;
+    padding:4px 10px;
+    letter-spacing:0.01em;
+  }
+  .watch-item{
+    padding:12px 0;
+    border-bottom:1px solid var(--hairline);
+    display:flex;
+    gap:10px;
+  }
+  .watch-item:last-child{ border-bottom:none; }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--teal);
+    margin-top:7px;
+    flex-shrink:0;
+  }
+  .watch-body .item-title{ margin-bottom:2px; }
+
+  .quote-card{
+    border-left:3px solid var(--accent);
+    padding:2px 0 2px 18px;
+  }
+  blockquote{
+    margin:0 0 10px;
+    font-family:"Newsreader", Georgia, serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:19px;
+    line-height:1.5;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .quote-attr{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.02em;
+  }
+
+  .todo-group-label{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:18px 0 6px;
+  }
+  .todo-group-label:first-of-type{ margin-top:2px; }
+  .todo-item{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:1px solid var(--hairline);
+    font-size:14.5px;
+  }
+  .todo-item:last-child{ border-bottom:none; }
+  .todo-priority{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    color:var(--accent-ink);
+    background:var(--accent-bg);
+    border-radius:5px;
+    padding:1px 6px;
+    flex-shrink:0;
+  }
+  .todo-priority.low{
+    color:var(--ink-faint);
+    background:var(--surface-2);
+  }
+  .todo-priority.overdue{
+    color:var(--negative);
+    background:var(--negative-bg);
+  }
+
+  .note{
+    color:var(--ink-faint);
+    font-size:12.5px;
+    font-style:italic;
+    margin:6px 0 0;
+  }
+
+  .footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--hairline);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.02em;
+  }
+
+  @media (max-width:420px){
+    .hero-temp{ font-size:28px; }
+    .market-price{ font-size:19px; }
+    blockquote{ font-size:17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <p class="eyebrow">Morning Brief</p>
+  <p class="dateline">Saturday · December 12, 2026</p>
+
+  <div class="hero">
+    <div class="hero-top">
+      <p class="hero-place">Rabat, Morocco</p>
+      <span class="hero-temp">6&deg;C</span>
+    </div>
+    <p class="hero-cond">Mostly clear and chilly at dawn; clouds breaking for sunshine by midday. Air quality poor for sensitive groups.</p>
+    <div class="hero-metrics">
+      <div class="metric"><span class="metric-label">High</span><span class="metric-value">20&deg;C / 68&deg;F</span></div>
+      <div class="metric"><span class="metric-label">Low</span><span class="metric-value">5&deg;C / 41&deg;F</span></div>
+      <div class="metric"><span class="metric-label">Wind</span><span class="metric-value">ENE ~7 km/h, gusts 20</span></div>
+      <div class="metric"><span class="metric-label">Rain</span><span class="metric-value">0%</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Today's calendar</h2>
+    <p class="note">No calendar events today (Sat 12 Dec) or tomorrow (Sun 13 Dec).</p>
+  </section>
+
+  <section>
+    <h2>Open to-dos</h2>
+    <p class="todo-group-label">Perso</p>
+    <div class="todo-item"><span class="todo-priority">P1</span><span>BOH <span style="color:var(--ink-faint)">· in progress</span></span></div>
+    <div class="todo-item"><span class="todo-priority">P2</span><span>Plan efficiently my day with AI</span></div>
+    <div class="todo-item"><span class="todo-priority low">&mdash;</span><span>Mettre tous les documents importants dans un seul emplacement SYNOLOGY</span></div>
+    <p class="todo-group-label">SC</p>
+    <div class="todo-item"><span class="todo-priority">P6</span><span>Phase 5 &ndash; Plan pluriannuel <span style="color:var(--ink-faint)">· in progress</span></span></div>
+    <div class="todo-item"><span class="todo-priority low">&mdash;</span><span>Consultations lots techniques</span></div>
+    <p class="note">Only two open items in TO DO (SC).</p>
+  </section>
+
+  <section>
+    <h2>World headlines</h2>
+    <div class="item">
+      <p class="item-title"><a href="https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/">Gadi Eisenkot sworn in as Israel's prime minister, ending the Netanyahu era</a></p>
+      <p class="item-meta">The former army chief won a 58&ndash;50 Knesset confidence vote to lead a minority government; Netanyahu moves to opposition leader. &mdash; The Times of Israel · <a href="https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/">Full story</a></p>
+    </div>
+    <div class="item">
+      <p class="item-title"><a href="https://www.thenationalnews.com/business/energy/2026/12/11/oil-prices-slide-4-after-netanyahu-departs-as-israeli-pm/">Oil falls below $85 for first time since August on Iran de-escalation hopes</a></p>
+      <p class="item-meta">A US House resolution to halt military operations against Iran without congressional approval, plus the change of government in Israel, drained the war risk premium. &mdash; The National · <a href="https://www.thenationalnews.com/business/energy/2026/12/11/oil-prices-slide-4-after-netanyahu-departs-as-israeli-pm/">Full story</a></p>
+    </div>
+    <div class="item">
+      <p class="item-title"><a href="https://en.hespress.com/150979-prince-harry-meghan-markle-and-openai-ceo-sam-altman-among-millions-affected-by-passport-data-exposure.html">Passport data of millions exposed, including Prince Harry and Sam Altman</a></p>
+      <p class="item-meta">A British investigation opened after weaknesses in six countries' immigration systems exposed travel records of millions of people. &mdash; Hespress English · <a href="https://en.hespress.com/150979-prince-harry-meghan-markle-and-openai-ceo-sam-altman-among-millions-affected-by-passport-data-exposure.html">Full story</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Morocco headlines</h2>
+    <div class="item">
+      <p class="item-title"><a href="https://en.hespress.com/151016-morocco-approves-mad-24-5-billion-in-investments-expected-to-generate-over-6000-jobs.html">Morocco approves MAD 24.5 billion in investments, 6,000+ jobs expected</a></p>
+      <p class="item-meta">The National Investment Commission signed off on a new batch of projects and agreements. &mdash; Hespress · <a href="https://en.hespress.com/151016-morocco-approves-mad-24-5-billion-in-investments-expected-to-generate-over-6000-jobs.html">Full story</a></p>
+    </div>
+    <div class="item">
+      <p class="item-title"><a href="https://en.hespress.com/151008-king-mohammed-vi-expected-to-chair-ministerial-council-on-monday-as-parliament-postpones-mansouri-questioning.html">King Mohammed VI expected to chair a Ministerial Council on Monday</a></p>
+      <p class="item-meta">Parliament has postponed the head of government's monthly questioning session as a result. &mdash; Hespress · <a href="https://en.hespress.com/151008-king-mohammed-vi-expected-to-chair-ministerial-council-on-monday-as-parliament-postpones-mansouri-questioning.html">Full story</a></p>
+    </div>
+    <div class="item">
+      <p class="item-title"><a href="https://en.hespress.com/150982-moroccos-car-industry-faces-crucial-week-in-brussels-as-eu-debates-made-in-europe-rules.html">Morocco's car industry faces a crucial week in Brussels</a></p>
+      <p class="item-meta">EU talks on "Made in Europe" rules resume 16 December and could shut Moroccan-built vehicles out of some public contracts and incentives. &mdash; Hespress · <a href="https://en.hespress.com/150982-moroccos-car-industry-faces-crucial-week-in-brussels-as-eu-debates-made-in-europe-rules.html">Full story</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Football fixtures</h2>
+    <h3 class="sub">FC Barcelona &middot; La Liga</h3>
+    <div class="fixture">
+      <span class="fixture-time">Sat Dec 12<br>17:30</span>
+      <div class="fixture-body">
+        <div class="fixture-match">Málaga vs Barcelona</div>
+        <div class="fixture-comp">La Rosaleda &middot; Matchday 16 &middot; then Zaragoza (Copa, Tue 15 Dec 20:00) and Real Sociedad (Sat 19 Dec)</div>
+      </div>
+    </div>
+    <h3 class="sub">Premier League &amp; La Liga &middot; best of the next 3</h3>
+    <div class="fixture">
+      <span class="fixture-time">Sat Dec 12<br>15:00</span>
+      <div class="fixture-body">
+        <div class="fixture-match">Liverpool vs Leeds United</div>
+        <div class="fixture-comp">Anfield &middot; Premier League (3rd vs 5th)</div>
+      </div>
+    </div>
+    <div class="fixture">
+      <span class="fixture-time">Sat Dec 12<br>17:30</span>
+      <div class="fixture-body">
+        <div class="fixture-match">Manchester City vs Chelsea</div>
+        <div class="fixture-comp">Etihad Stadium &middot; Premier League</div>
+      </div>
+    </div>
+    <div class="fixture">
+      <span class="fixture-time">Sun Dec 13<br>19:00</span>
+      <div class="fixture-body">
+        <div class="fixture-match">Atlético Madrid vs Valencia</div>
+        <div class="fixture-comp">Riyadh Air Metropolitano &middot; La Liga (kick-off provisional)</div>
+      </div>
+    </div>
+    <p class="note">No Morocco men's fixture scheduled until the March 2027 AFCON qualifiers.</p>
+  </section>
+
+  <section>
+    <h2>Oil &amp; gold</h2>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-top">
+          <span class="market-name">Brent crude</span>
+          <span class="market-price">$84.77</span>
+        </div>
+        <span class="market-delta down">&darr; ~6% on the day</span>
+        <p class="market-note">Lowest close since August as Iran-war risk premium unwinds (US House vote, Netanyahu's exit); a larger-than-expected US crude build added pressure.</p>
+      </div>
+      <div class="market-card">
+        <div class="market-top">
+          <span class="market-name">Gold</span>
+          <span class="market-price">$3,722</span>
+        </div>
+        <span class="market-delta up">&uarr; ~1% on the day</span>
+        <p class="market-note">Bounced off a one-week low on falling Treasury yields and softer oil, though still on track for a ~2% weekly loss.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Casablanca Stock Exchange</h2>
+    <p class="item-meta" style="margin-bottom:14px;">MASI 16,185.95, &darr; 2.87% on Friday (~480 pts, MAD 425.8m traded) &mdash; a broad, heavy sell-off led by TotalEnergies Marketing Maroc, Sanlam Maroc and Ciments du Maroc; MASI 20 &minus;2.96%.</p>
+    <div class="flag-row">
+      <span class="flag-chip">Attijariwafa</span>
+      <span class="flag-chip">TGCC</span>
+      <span class="flag-chip">Akdital</span>
+      <span class="flag-chip">SGTM</span>
+      <span class="flag-chip">Immorente Invest</span>
+      <span class="flag-chip">Itissalat Al-Maghrib</span>
+      <span class="flag-chip">Cosumar</span>
+      <span class="flag-chip">Marsa Maroc</span>
+      <span class="flag-chip">T2S Group</span>
+    </div>
+    <div class="watch-item">
+      <span class="dot"></span>
+      <div class="watch-body">
+        <p class="item-title">IPO: Watec subscriptions open Tue 15 Dec</p>
+        <p class="item-meta">MAD 782.7m offering at MAD 255/share; subscriptions 15&ndash;18 Dec, first listing planned 24 Dec. &mdash; <a href="https://dirhamdigest.com/">DirhamDigest</a></p>
+      </div>
+    </div>
+    <div class="watch-item">
+      <span class="dot"></span>
+      <div class="watch-body">
+        <p class="item-title">Label'Vie Groupe &middot; first listing expected 15 Dec</p>
+        <p class="item-meta">Listed on the market calendar; confirm with the exchange notice. &mdash; <a href="https://dirhamdigest.com/">DirhamDigest</a></p>
+      </div>
+    </div>
+    <div class="watch-item">
+      <span class="dot"></span>
+      <div class="watch-body">
+        <p class="item-title">Attijariwafa bank &middot; MAD 1bn perpetual subordinated bond</p>
+        <p class="item-meta">Headline only surfaced this week; terms and dates not confirmed.</p>
+      </div>
+    </div>
+    <div class="watch-item">
+      <span class="dot"></span>
+      <div class="watch-body">
+        <p class="item-title">Dividends &middot; 2026 payout seen +6.5% to MAD 26.4bn</p>
+        <p class="item-meta">Average yield expected ~3% (vs 2.6% in 2025); watch for December interim dividends. &mdash; <a href="https://medias24.com/2026/11/03/bourse-de-casablanca-le-rendement-du-dividende-reste-un-argument-pour-les-investisseurs-1787240/">Médias24</a></p>
+      </div>
+    </div>
+    <h3 class="sub">Also on the radar</h3>
+    <div class="item">
+      <p class="item-title">TGCC &middot; Akdital &middot; SGTM &middot; Immorente &middot; IAM &middot; Cosumar &middot; Marsa Maroc &middot; T2S &middot; nothing new today</p>
+      <p class="item-meta">No dividend, IPO or capital-operation news found for these names; the exchange is also reviewing MASI calculation rules after the Managem episode.</p>
+    </div>
+    <p class="note">casablanca-bourse.com (avis, instructions, issuer publications) could not be reached from this session; items above come from press sources.</p>
+  </section>
+
+  <section>
+    <h2>Today's reflection</h2>
+    <div class="quote-card">
+      <blockquote>&ldquo;Confronting the reality of our own mortality is important because it obliterates all the crappy, fragile, superficial values in life.&rdquo;</blockquote>
+      <p class="quote-attr">&mdash; Mark Manson, <em>The Subtle Art of Not Giving a F*ck</em></p>
+    </div>
+  </section>
+
+  <p class="footer">Generated Sat 12 Dec 2026, 06:08 (Africa/Casablanca)</p>
+
+</div>
+
+</body>
+</html>
